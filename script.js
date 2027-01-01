@@ -1,3 +1,6 @@
+const inputText = document.getElementById("input");
+const resultText = document.getElementById("result");
+
 const tokens = [];
 const isOperator = (t) => ["+", "-", "×", "÷"].includes(t);
 
@@ -17,3 +20,17 @@ function addInput(key) {
     else tokens[tokens.length - 1] += key;
   }
 }
+
+function render() {
+  inputText.textContent = tokens.join(" ");
+}
+
+function press(key) {
+  addInput(key);
+  render();
+}
+
+document.getElementById("buttons").addEventListener("click", (event) => {
+  const button = event.target;
+  if (button) press(button.dataset.key);
+});
